@@ -20,6 +20,9 @@ export default async function DashboardLayout({
             <Link href="/admin/packages" className="text-sm text-gray-600 hover:text-gray-900">
               To&apos;plamlar
             </Link>
+            <Link href="/admin/telegram" className="text-sm text-gray-600 hover:text-gray-900">
+              Telegram
+            </Link>
           </nav>
           <div className="flex items-center gap-4">
             <span className="text-sm text-gray-500">{session.email}</span>

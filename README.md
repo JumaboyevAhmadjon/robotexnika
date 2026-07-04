@@ -4,10 +4,10 @@ Robotexnika o'rgatish metodikasi, videodarslar va jihozlarni o'qituvchilarga to'
 
 1. **Loyiha skeleti + ma'lumotlar tuzilmasi** ✅
 2. **Admin panel** (to'plam/dars/jihoz boshqaruvi) ✅
-3. **Asosiy sayt** (o'qituvchilar uchun) ✅ (hozirgi bosqich)
-4. To'lov oqimi (naqd + karta)
-5. Telegram bot
-6. Dizayn (oq/qora/qizil/yashil, header animatsiyalari)
+3. **Asosiy sayt** (o'qituvchilar uchun) ✅
+4. **Dizayn** (oq/qora/qizil/yashil, header animatsiyalari) ✅
+5. **Telegram bot** ✅ (hozirgi bosqich)
+6. To'lov oqimi (naqd + karta) — hozircha "buyurtma so'rovi" (`PENDING` holat) sifatida ishlaydi
 
 ## Texnologiyalar
 
@@ -24,7 +24,7 @@ Robotexnika o'rgatish metodikasi, videodarslar va jihozlarni o'qituvchilarga to'
 - `LessonEquipment` — har bir darsga biriktirilgan jihoz va uning 1 o'quvchiga mo'ljallangan miqdori (masalan 4 g'ildirak/1 o'quvchi). Jami kerakli jihoz soni bazada saqlanmaydi — `studentsCount * quantityPerStudent` orqali ilova darajasida hisoblanadi
 - `Teacher` — o'qituvchi (telefon + parol bilan kiradi, telegram ID keyingi bosqichda bog'lanadi, o'quvchilar soni)
 - `Order` — buyurtma (to'plam, o'quvchilar soni, to'lov usuli: naqd/karta, holati: kutilmoqda/tasdiqlangan/yetkazilgan/bekor qilingan)
-- `Admin` — admin panelga kiruvchilar
+- `Admin` — admin panelga kiruvchilar (Telegram hisobi ixtiyoriy bog'lanadi — botdan statistika/buyurtmalarni boshqarish uchun)
 
 ## Lokal ishga tushirish
 
@@ -107,9 +107,31 @@ Dars videolari havola emas, to'g'ridan-to'g'ri fayl sifatida yuklanadi va `publi
 - `/register`, `/login` — o'qituvchi hisobi (telefon + parol, admin autentifikatsiyasidan mustaqil, alohida `teacher_session` cookie)
 - `/orders` — o'qituvchining o'z buyurtmalari ro'yxati (himoyalangan — sessiyasiz `/login`ga yo'naltiriladi)
 
-"Buyurtma berish" tugmasi hali haqiqiy to'lovga ulanmagan — `PENDING` statusli `Order` yozuvi yaratadi. Admin buni hozircha `npx prisma studio` orqali `CONFIRMED`ga o'tkazishi mumkin (bot orqali boshqarish 6-bosqichda qo'shiladi).
+"Buyurtma berish" tugmasi hali haqiqiy to'lovga ulanmagan — `PENDING` statusli `Order` yozuvi yaratadi. Admin buni `npx prisma studio` orqali yoki Telegram bot orqali (`/orders` buyrug'idagi tugmalar bilan) `CONFIRMED`/`CANCELED`ga o'tkazishi mumkin.
 
 Saytning footer qismidagi "Biz bilan bog'lanish" havolasi `NEXT_PUBLIC_ADMIN_TELEGRAM` o'zgaruvchisidan olinadi — haqiqiy Telegram manzilingizga almashtiring.
+
+## Telegram bot
+
+Bot alohida, doimiy ishlaydigan Node jarayoni sifatida ishlaydi (`bot/` papkasida, Next.js ilovasining bir qismi emas) — long-polling orqali, ochiq domen/webhook shart emas.
+
+### 1. Bot yaratish
+
+Telegram'da [@BotFather](https://t.me/BotFather)ga `/newbot` yuboring, nom va username kiriting — sizga token beriladi (masalan `123456:ABC-DEF...`). Shu tokenni `.env`dagi `TELEGRAM_BOT_TOKEN`ga qo'ying.
+
+### 2. Botni ishga tushirish
+
+```bash
+npm run bot
+```
+
+### Imkoniyatlari
+
+- `/start` — tanishtiruv + telefon raqamini ulashish tugmasi (o'qituvchi hisobini `Teacher.telegramId`ga bog'laydi)
+- Erkin savollar — tez-tez so'raladigan savollarga avtomatik javob (`bot/faq.ts`), mos kelmasa admin Telegram kontaktiga yo'naltiradi
+- `/link <kod>` — admin panelning `/admin/telegram` sahifasida generatsiya qilingan kod orqali admin hisobini botga bog'laydi
+- `/stats` — jami o'qituvchilar soni va buyurtmalar holat bo'yicha (faqat bog'langan adminlar uchun)
+- `/orders` — so'nggi kutilayotgan buyurtmalarni Tasdiqlash/Bekor qilish tugmalari bilan ko'rsatadi (faqat bog'langan adminlar uchun)
 
 ### Windows uchun eslatma
 

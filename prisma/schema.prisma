@@ -28,10 +28,13 @@ enum OrderStatus {
 }
 
 model Admin {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  createdAt    DateTime @default(now())
+  id                String    @id @default(cuid())
+  email             String    @unique
+  passwordHash      String
+  telegramId        String?   @unique
+  linkCode          String?   @unique
+  linkCodeExpiresAt DateTime?
+  createdAt         DateTime  @default(now())
 }
 
 model Teacher {
