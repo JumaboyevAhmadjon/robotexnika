@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import type { AgeGroup } from "@/generated/prisma/enums";
 import { RoboticsAnimation } from "./_components/robotics-animation";
 import { RevealSection } from "./_components/reveal-section";
+import { RobotDrone } from "./_components/robot-drone";
 
 const AGE_GROUP_LABELS: Record<AgeGroup, string> = {
   PRESCHOOL: "Bog'cha",
@@ -59,6 +60,8 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col gap-24 py-12">
+      <RobotDrone />
+
       {/* Hero */}
       <section className="flex flex-col items-center gap-6 text-center">
         <RoboticsAnimation variant="hero" size={280} />
