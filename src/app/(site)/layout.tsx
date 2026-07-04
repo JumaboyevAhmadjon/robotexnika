@@ -17,7 +17,7 @@ export default async function SiteLayout({
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <nav className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-white">
-              <RoboticsAnimation size={36} />
+              <RoboticsAnimation size={36} variant="compact" />
               Robotexnika
             </Link>
             <Link href="/packages" className="text-sm text-gray-300 hover:text-brand">
