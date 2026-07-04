@@ -2,8 +2,8 @@
 
 Robotexnika o'rgatish metodikasi, videodarslar va jihozlarni o'qituvchilarga to'plamlar shaklida sotuvchi platforma. Loyiha bosqichma-bosqich quriladi:
 
-1. **Loyiha skeleti + ma'lumotlar tuzilmasi** ✅ (hozirgi bosqich)
-2. Admin panel (to'plam/dars/jihoz boshqaruvi)
+1. **Loyiha skeleti + ma'lumotlar tuzilmasi** ✅
+2. **Admin panel** (to'plam/dars/jihoz boshqaruvi) ✅ (hozirgi bosqich)
 3. Asosiy sayt (o'qituvchilar uchun)
 4. To'lov oqimi (naqd + karta)
 5. Telegram bot
@@ -70,13 +70,32 @@ npx prisma migrate dev --name init
 
 Bu `prisma/schema.prisma`dagi jadvallarni bazada yaratadi.
 
-### 5. Dasturni ishga tushirish
+### 5. Standart admin hisobini yaratish
+
+```bash
+npx prisma db seed
+```
+
+`.env`dagi `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` bilan (standart: `admin@robotexnika.uz` / `robotexnika2026`) admin yaratiladi. Buyruq idempotent — qayta ishga tushirsangiz xato bermaydi.
+
+### 6. Dasturni ishga tushirish
 
 ```bash
 npm run dev
 ```
 
-[http://localhost:3000](http://localhost:3000) manzilida ochiladi.
+[http://localhost:3000](http://localhost:3000) manzilida ochiladi. Admin panel: [http://localhost:3000/admin/login](http://localhost:3000/admin/login).
+
+## Admin panel
+
+- `/admin/login` — kirish (email + parol)
+- `/admin/packages` — barcha to'plamlar ro'yxati
+- `/admin/packages/new` — yangi to'plam: sarlavha, yosh guruhi, davomiylik, narx + video darslar + har bir darsga jihoz biriktirish (mavjud jihozdan tanlash yoki yangisini rasm bilan yuklash)
+- `/admin/packages/[id]/edit` — mavjud to'plamni tahrirlash
+
+Jihoz rasmlari `public/uploads/equipment/` papkasiga saqlanadi (git'ga kiritilmaydi — `.gitignore`da). Bu vaqtinchalik yechim: production hostingga chiqarilganda bulutli fayl saqlash xizmatiga almashtiriladi.
+
+`.env`da qo'shimcha o'zgaruvchilar kerak: `SESSION_SECRET` (sessiya JWT imzosi uchun maxfiy kalit — har bir muhit uchun o'zingiz generatsiya qiling: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`), `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`.
 
 ### Windows uchun eslatma
 
