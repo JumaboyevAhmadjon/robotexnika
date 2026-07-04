@@ -8,6 +8,11 @@ const AGE_GROUP_LABELS: Record<string, string> = {
   SCHOOL: "Maktab",
 };
 
+const AGE_GROUP_BADGE_STYLES: Record<string, string> = {
+  PRESCHOOL: "bg-accent/10 text-accent",
+  SCHOOL: "bg-brand/10 text-brand",
+};
+
 export default async function PackageDetailPage({
   params,
 }: {
@@ -62,19 +67,23 @@ export default async function PackageDetailPage({
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <span className="w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+        <span
+          className={`w-fit rounded-full px-2 py-0.5 text-xs font-medium ${
+            AGE_GROUP_BADGE_STYLES[pkg.ageGroup] ?? "bg-gray-100 text-gray-600"
+          }`}
+        >
           {AGE_GROUP_LABELS[pkg.ageGroup] ?? pkg.ageGroup}
         </span>
-        <h1 className="mt-2 text-2xl font-semibold text-gray-900">{pkg.title}</h1>
+        <h1 className="mt-2 text-2xl font-semibold text-ink">{pkg.title}</h1>
         {pkg.description && <p className="mt-2 text-gray-600">{pkg.description}</p>}
         <p className="mt-1 text-sm text-gray-500">{pkg.durationLabel}</p>
       </div>
 
       <div className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold text-gray-900">Video darslar</h2>
+        <h2 className="text-lg font-semibold text-ink">Video darslar</h2>
         {pkg.lessons.map((lesson) => (
           <div key={lesson.id} className="rounded-lg border border-gray-200 bg-white p-4">
-            <h3 className="font-medium text-gray-900">
+            <h3 className="font-medium text-ink">
               {lesson.order}-dars: {lesson.title}
             </h3>
             {lesson.description && (

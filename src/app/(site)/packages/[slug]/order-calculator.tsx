@@ -72,7 +72,7 @@ export function OrderCalculator({
 
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-5">
-      <h2 className="text-lg font-semibold text-gray-900">Buyurtma hisoblagichi</h2>
+      <h2 className="text-lg font-semibold text-ink">Buyurtma hisoblagichi</h2>
 
       <div className="mt-4 flex items-center gap-3">
         <label htmlFor="studentsCount" className="text-sm text-gray-700">
@@ -101,9 +101,9 @@ export function OrderCalculator({
         </ul>
       )}
 
-      <div className="mt-4 flex justify-between border-t border-gray-200 pt-4 text-base font-semibold text-gray-900">
+      <div className="mt-4 flex justify-between border-t border-gray-200 pt-4 text-base font-semibold text-ink">
         <span>Jami narx</span>
-        <span>{formatSum(breakdown.totalPrice)} so&apos;m</span>
+        <span className="text-brand">{formatSum(breakdown.totalPrice)} so&apos;m</span>
       </div>
 
       {isLoggedIn ? (
@@ -130,7 +130,7 @@ export function OrderCalculator({
           </div>
 
           {error && (
-            <p className="text-sm text-red-600" role="alert">
+            <p className="text-sm text-accent" role="alert">
               {error}
             </p>
           )}
@@ -138,7 +138,7 @@ export function OrderCalculator({
           <button
             type="submit"
             disabled={isPending}
-            className="self-start rounded-md bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50"
+            className="self-start rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-dark disabled:opacity-50"
           >
             {isPending ? "Yuborilmoqda..." : "Buyurtma berish"}
           </button>
@@ -148,13 +148,13 @@ export function OrderCalculator({
           <span>Buyurtma berish uchun avval tizimga kiring:</span>
           <Link
             href={`/login?redirect=${encodeURIComponent(redirectPath)}`}
-            className="font-medium text-gray-900 hover:underline"
+            className="font-medium text-brand hover:underline"
           >
             Kirish
           </Link>
           <Link
             href={`/register?redirect=${encodeURIComponent(redirectPath)}`}
-            className="font-medium text-gray-900 hover:underline"
+            className="font-medium text-brand hover:underline"
           >
             Ro&apos;yxatdan o&apos;tish
           </Link>

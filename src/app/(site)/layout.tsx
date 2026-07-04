@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getOptionalTeacherSession } from "@/lib/teacher-dal";
 import { logout } from "./actions";
+import { RoboticsAnimation } from "./_components/robotics-animation";
 
 export default async function SiteLayout({
   children,
@@ -11,40 +12,38 @@ export default async function SiteLayout({
   const telegramContact = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "https://t.me/robotexnika_admin";
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
-      <header className="border-b border-gray-200 bg-white">
+    <div className="flex min-h-screen flex-col bg-white">
+      <header className="bg-ink">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <nav className="flex items-center gap-6">
-            <Link href="/" className="text-sm font-semibold text-gray-900">
+            <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-white">
+              <RoboticsAnimation size={36} />
               Robotexnika
             </Link>
-            <Link href="/packages" className="text-sm text-gray-600 hover:text-gray-900">
+            <Link href="/packages" className="text-sm text-gray-300 hover:text-brand">
               To&apos;plamlar
             </Link>
           </nav>
           <div className="flex items-center gap-4">
             {session ? (
               <>
-                <Link href="/orders" className="text-sm text-gray-600 hover:text-gray-900">
+                <Link href="/orders" className="text-sm text-gray-300 hover:text-brand">
                   Mening buyurtmalarim
                 </Link>
                 <form action={logout}>
-                  <button
-                    type="submit"
-                    className="text-sm text-gray-600 hover:text-gray-900"
-                  >
+                  <button type="submit" className="text-sm text-gray-300 hover:text-brand">
                     Chiqish
                   </button>
                 </form>
               </>
             ) : (
               <>
-                <Link href="/login" className="text-sm text-gray-600 hover:text-gray-900">
+                <Link href="/login" className="text-sm text-gray-300 hover:text-brand">
                   Kirish
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-700"
+                  className="rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-dark"
                 >
                   Ro&apos;yxatdan o&apos;tish
                 </Link>
@@ -56,15 +55,15 @@ export default async function SiteLayout({
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">{children}</main>
 
-      <footer className="border-t border-gray-200 bg-white">
-        <div className="mx-auto max-w-5xl px-6 py-6 text-sm text-gray-500">
+      <footer className="bg-ink">
+        <div className="mx-auto max-w-5xl px-6 py-6 text-sm text-gray-400">
           <p>
             Biz bilan bog&apos;lanish:{" "}
             <a
               href={telegramContact}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-gray-700 hover:text-gray-900"
+              className="font-medium text-brand hover:text-white"
             >
               Telegram
             </a>

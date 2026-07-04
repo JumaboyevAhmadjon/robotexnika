@@ -10,10 +10,10 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  PENDING: "bg-yellow-100 text-yellow-700",
-  CONFIRMED: "bg-green-100 text-green-700",
-  DELIVERED: "bg-blue-100 text-blue-700",
-  CANCELED: "bg-gray-100 text-gray-600",
+  PENDING: "border border-ink/30 text-ink",
+  CONFIRMED: "bg-brand/10 text-brand",
+  DELIVERED: "bg-brand text-white",
+  CANCELED: "bg-accent/10 text-accent",
 };
 
 const PAYMENT_LABELS: Record<string, string> = {
@@ -32,12 +32,12 @@ export default async function OrdersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-gray-900">Mening buyurtmalarim</h1>
+      <h1 className="text-xl font-semibold text-ink">Mening buyurtmalarim</h1>
 
       {orders.length === 0 ? (
         <p className="text-sm text-gray-500">
           Hali buyurtma bermagansiz.{" "}
-          <Link href="/packages" className="font-medium text-gray-900 hover:underline">
+          <Link href="/packages" className="font-medium text-brand hover:underline">
             To&apos;plamlarni ko&apos;rish
           </Link>
         </p>
@@ -57,7 +57,7 @@ export default async function OrdersPage() {
             <tbody className="divide-y divide-gray-100">
               {orders.map((order) => (
                 <tr key={order.id}>
-                  <td className="px-4 py-3 font-medium text-gray-900">
+                  <td className="px-4 py-3 font-medium text-ink">
                     <Link href={`/packages/${order.package.slug}`} className="hover:underline">
                       {order.package.title}
                     </Link>

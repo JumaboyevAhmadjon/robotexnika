@@ -7,6 +7,11 @@ const AGE_GROUP_LABELS: Record<AgeGroup, string> = {
   SCHOOL: "Maktab",
 };
 
+const AGE_GROUP_BADGE_STYLES: Record<AgeGroup, string> = {
+  PRESCHOOL: "bg-accent/10 text-accent",
+  SCHOOL: "bg-brand/10 text-brand",
+};
+
 const FILTERS: { label: string; value: AgeGroup | undefined }[] = [
   { label: "Hammasi", value: undefined },
   { label: "Bog'cha", value: "PRESCHOOL" },
@@ -32,7 +37,7 @@ export default async function PackagesPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-gray-900">To&apos;plamlar</h1>
+      <h1 className="text-xl font-semibold text-ink">To&apos;plamlar</h1>
 
       <div className="flex gap-2">
         {FILTERS.map((filter) => {
@@ -44,8 +49,8 @@ export default async function PackagesPage({
               href={href}
               className={`rounded-md px-3 py-1.5 text-sm font-medium ${
                 isActive
-                  ? "bg-gray-900 text-white"
-                  : "bg-white text-gray-600 border border-gray-300 hover:bg-gray-50"
+                  ? "bg-brand text-white"
+                  : "bg-white text-gray-600 border border-gray-300 hover:border-brand hover:text-brand"
               }`}
             >
               {filter.label}
@@ -62,12 +67,14 @@ export default async function PackagesPage({
             <Link
               key={pkg.id}
               href={`/packages/${pkg.slug}`}
-              className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-5 hover:border-gray-400"
+              className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-5 hover:border-brand"
             >
-              <span className="w-fit rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+              <span
+                className={`w-fit rounded-full px-2 py-0.5 text-xs font-medium ${AGE_GROUP_BADGE_STYLES[pkg.ageGroup]}`}
+              >
                 {AGE_GROUP_LABELS[pkg.ageGroup]}
               </span>
-              <h2 className="text-base font-semibold text-gray-900">{pkg.title}</h2>
+              <h2 className="text-base font-semibold text-ink">{pkg.title}</h2>
               {pkg.description && (
                 <p className="line-clamp-2 text-sm text-gray-600">{pkg.description}</p>
               )}
@@ -75,7 +82,7 @@ export default async function PackagesPage({
                 <span>
                   {pkg.durationLabel} · {pkg._count.lessons} dars
                 </span>
-                <span className="font-semibold text-gray-900">
+                <span className="font-semibold text-brand">
                   {pkg.price.toString()} so&apos;m
                 </span>
               </div>
