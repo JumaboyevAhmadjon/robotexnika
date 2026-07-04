@@ -38,7 +38,8 @@ model Teacher {
   id            String   @id @default(cuid())
   telegramId    String?  @unique
   fullName      String
-  phone         String?
+  phone         String   @unique
+  passwordHash  String
   studentsCount Int      @default(1)
   createdAt     DateTime @default(now())
 
