@@ -87,7 +87,7 @@ export default async function HomePage() {
       </section>
 
       {/* Nega Robotexnika? */}
-      <section>
+      <section className="rounded-2xl border border-gray-100 bg-white/70 px-6 py-10 backdrop-blur-sm sm:px-10">
         <RevealSection>
           <h2 className="text-center text-2xl font-semibold text-ink">Nega Robotexnika?</h2>
         </RevealSection>
@@ -126,7 +126,7 @@ export default async function HomePage() {
       </section>
 
       {/* Yosh guruhi bo'yicha */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 rounded-2xl border border-gray-100 bg-gray-50/70 p-6 backdrop-blur-sm sm:grid-cols-2 sm:p-8">
         <RevealSection hoverLift>
           <Link
             href="/packages?ageGroup=PRESCHOOL"
@@ -199,7 +199,7 @@ export default async function HomePage() {
       )}
 
       {/* Statistika */}
-      <RevealSection className="rounded-lg bg-gray-50 px-8 py-10">
+      <RevealSection className="rounded-2xl border border-gray-100 bg-gray-50/70 px-8 py-10 backdrop-blur-sm">
         <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3">
           <div>
             <p className="text-3xl font-semibold text-brand">{packageCount}</p>

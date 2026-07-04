@@ -3,6 +3,7 @@ import { getOptionalTeacherSession } from "@/lib/teacher-dal";
 import { logout } from "./actions";
 import { RoboticsAnimation } from "./_components/robotics-animation";
 import { MobileNav } from "./_components/mobile-nav";
+import { AuroraBackground } from "./_components/aurora-background";
 
 const NAV_LINKS = [
   { href: "/packages", label: "To'plamlar" },
@@ -20,7 +21,8 @@ export default async function SiteLayout({
   const telegramContact = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "https://t.me/robotexnika_admin";
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col">
+      <AuroraBackground />
       <header className="sticky top-0 z-50 bg-ink shadow-md">
         <div className="relative mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-8">
