@@ -108,7 +108,7 @@ export default async function HomePage() {
       </section>
 
       {/* Qanday ishlaydi */}
-      <section>
+      <section id="qanday-ishlaydi" className="scroll-mt-24">
         <RevealSection>
           <h2 className="text-center text-2xl font-semibold text-ink">Qanday ishlaydi</h2>
         </RevealSection>
