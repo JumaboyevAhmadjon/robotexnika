@@ -95,6 +95,8 @@ npm run dev
 
 Jihoz rasmlari `public/uploads/equipment/` papkasiga saqlanadi (git'ga kiritilmaydi — `.gitignore`da). Bu vaqtinchalik yechim: production hostingga chiqarilganda bulutli fayl saqlash xizmatiga almashtiriladi.
 
+Dars videolari havola emas, to'g'ridan-to'g'ri fayl sifatida yuklanadi va `public/uploads/videos/` papkasiga saqlanadi (mp4/webm, maksimal 300MB — `src/lib/uploads.ts`da sozlanadi). Yuklash `src/app/api/admin/upload-video/route.ts` Route Handler orqali diskka **stream** qilinadi (Server Action orqali emas — u standart holda 1MB body chegarasiga ega). O'qituvchi videoni saytning o'zida `<video>` tegi orqali ko'radi, boshqa saytga (masalan YouTube) yo'naltirilmaydi.
+
 `.env`da qo'shimcha o'zgaruvchilar kerak: `SESSION_SECRET` (sessiya JWT imzosi uchun maxfiy kalit — har bir muhit uchun o'zingiz generatsiya qiling: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`), `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`.
 
 ### Windows uchun eslatma

@@ -3,7 +3,7 @@ import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "equipment");
+const UPLOAD_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "uploads", "equipment");
 const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -11,6 +11,13 @@ const EXTENSION_BY_TYPE: Record<string, string> = {
   "image/png": "png",
   "image/jpeg": "jpg",
   "image/webp": "webp",
+};
+
+export const VIDEO_UPLOAD_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "uploads", "videos");
+export const VIDEO_MAX_SIZE_BYTES = 300 * 1024 * 1024; // 300 MB
+export const VIDEO_EXTENSION_BY_TYPE: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/webm": "webm",
 };
 
 export async function saveEquipmentImage(file: File): Promise<string> {
@@ -37,6 +44,16 @@ export async function deleteUploadedFile(url: string | null | undefined) {
   const filename = url.replace("/uploads/equipment/", "");
   try {
     await unlink(path.join(UPLOAD_DIR, filename));
+  } catch {
+    // fayl allaqachon yo'q bo'lsa e'tiborsiz qoldiramiz
+  }
+}
+
+export async function deleteUploadedVideo(url: string | null | undefined) {
+  if (!url || !url.startsWith("/uploads/videos/")) return;
+  const filename = url.replace("/uploads/videos/", "");
+  try {
+    await unlink(path.join(VIDEO_UPLOAD_DIR, filename));
   } catch {
     // fayl allaqachon yo'q bo'lsa e'tiborsiz qoldiramiz
   }

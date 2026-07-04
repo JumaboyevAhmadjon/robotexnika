@@ -3,6 +3,7 @@
 import type { EquipmentCatalogItem, EquipmentRow, LessonRow } from "./types";
 import { createEmptyEquipmentRow } from "./types";
 import { EquipmentPicker } from "./equipment-picker";
+import { VideoUploadField } from "./video-upload-field";
 
 type Props = {
   lesson: LessonRow;
@@ -59,12 +60,9 @@ export function LessonFields({ lesson, index, catalog, onChange, onRemove }: Pro
         rows={2}
         className="rounded-md border border-gray-300 px-3 py-2 text-sm"
       />
-      <input
-        type="url"
-        placeholder="Video havolasi"
+      <VideoUploadField
         value={lesson.videoUrl}
-        onChange={(e) => onChange({ ...lesson, videoUrl: e.target.value })}
-        className="rounded-md border border-gray-300 px-3 py-2 text-sm"
+        onChange={(url) => onChange({ ...lesson, videoUrl: url })}
       />
 
       <div className="flex flex-col gap-2">
