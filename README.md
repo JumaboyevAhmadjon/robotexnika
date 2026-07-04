@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Robotexnika — o'quv sayti
 
-## Getting Started
+Robotexnika o'rgatish metodikasi, videodarslar va jihozlarni o'qituvchilarga to'plamlar shaklida sotuvchi platforma. Loyiha bosqichma-bosqich quriladi:
 
-First, run the development server:
+1. **Loyiha skeleti + ma'lumotlar tuzilmasi** ✅ (hozirgi bosqich)
+2. Admin panel (to'plam/dars/jihoz boshqaruvi)
+3. Asosiy sayt (o'qituvchilar uchun)
+4. To'lov oqimi (naqd + karta)
+5. Telegram bot
+6. Dizayn (oq/qora/qizil/yashil, header animatsiyalari)
+
+## Texnologiyalar
+
+- **Next.js** (TypeScript, App Router, Tailwind CSS)
+- **Prisma ORM** + **PostgreSQL**
+
+## Ma'lumotlar tuzilmasi
+
+`prisma/schema.prisma` faylida asosiy modellar:
+
+- `Package` — to'plam (nomi, yosh guruhi: bog'cha/maktab, davomiylik, narx)
+- `Lesson` — to'plamdagi video darslar (tartib raqami, nomi, video havolasi)
+- `Equipment` — jihozlar (nomi, rasmi, birlik narxi)
+- `LessonEquipment` — har bir darsga biriktirilgan jihoz va uning 1 o'quvchiga mo'ljallangan miqdori (masalan 4 g'ildirak/1 o'quvchi). Jami kerakli jihoz soni bazada saqlanmaydi — `studentsCount * quantityPerStudent` orqali ilova darajasida hisoblanadi
+- `Teacher` — o'qituvchi (telegram ID, o'quvchilar soni)
+- `Order` — buyurtma (to'plam, o'quvchilar soni, to'lov usuli: naqd/karta, holati)
+- `Admin` — admin panelga kiruvchilar
+
+## Lokal ishga tushirish
+
+### 1. Bog'liqliklarni o'rnatish
+
+```bash
+npm install
+```
+
+### 2. Ma'lumotlar bazasini tanlash
+
+**Variant A — Docker (tavsiya etiladi):**
+
+Docker Desktop o'rnating: https://www.docker.com/products/docker-desktop/
+
+```bash
+docker compose up -d
+```
+
+Bu `docker-compose.yml`dagi sozlamalar bilan mos keladigan `.env` allaqachon repo ichida bor (`robotexnika`/`robotexnika`/`robotexnika`).
+
+**Variant B — Prisma'ning o'rnatilgan lokal serveri:**
+
+```bash
+npx prisma dev
+```
+
+> Eslatma: bu buyruq hozircha ba'zi Windows muhitlarida (PGlite'ning fayl tizimi bilan bog'liq "Cross-device link" xatosi) ishlamasligi mumkin. Agar xatolik chiqsa, Variant A (Docker) dan foydalaning.
+
+### 3. `.env` faylini sozlash
+
+`.env.example` faylidan nusxa oling (agar `.env` mavjud bo'lmasa):
+
+```bash
+cp .env.example .env
+```
+
+### 4. Migratsiyani ishga tushirish
+
+```bash
+npx prisma migrate dev --name init
+```
+
+Bu `prisma/schema.prisma`dagi jadvallarni bazada yaratadi.
+
+### 5. Dasturni ishga tushirish
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) manzilida ochiladi.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Windows uchun eslatma
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ba'zi Windows muhitlarida `npm run build`/`npm run dev` birinchi marta ishga tushganda Next.js telemetriya konfiguratsiya faylini yozishda `EXDEV: cross-device link` xatosi chiqishi mumkin. `.env` faylida `NEXT_TELEMETRY_DISABLED=1` qatori shu muammoni chetlab o'tadi (`.env.example`da allaqachon bor).
 
-## Learn More
+### Foydali buyruqlar
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx prisma studio     # ma'lumotlar bazasini vizual ko'rish/tahrirlash
+npx prisma format     # schema.prisma faylini formatlash
+npx prisma validate   # schema sintaksisini tekshirish
+```
