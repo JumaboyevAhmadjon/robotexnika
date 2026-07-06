@@ -3,7 +3,8 @@ import { prisma } from "@/lib/prisma";
 import type { AgeGroup } from "@/generated/prisma/enums";
 import { RoboticsAnimation } from "./_components/robotics-animation";
 import { RevealSection } from "./_components/reveal-section";
-import { RobotDrone } from "./_components/robot-drone";
+import { HumanoidRobot } from "./_components/humanoid-robot";
+import { Drone } from "./_components/drone";
 
 const AGE_GROUP_LABELS: Record<AgeGroup, string> = {
   PRESCHOOL: "Bog'cha",
@@ -60,7 +61,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col gap-24 py-12">
-      <RobotDrone />
+      <Drone />
 
       {/* Hero */}
       <section className="flex flex-col items-center gap-6 text-center">
@@ -218,6 +219,11 @@ export default async function HomePage() {
           </div>
         </div>
       </RevealSection>
+
+      {/* Humanoid robot — sahifa oqimida, footer (desktop) yoki yakuniy CTA (mobil) yonida "muzlab" turadi, dron kabi fixed emas */}
+      <div className="flex justify-start sm:order-1" aria-hidden="true">
+        <HumanoidRobot className="h-40 w-auto opacity-90 sm:h-72" />
+      </div>
 
       {/* Yakuniy CTA */}
       <RevealSection className="flex flex-col items-center gap-4 rounded-lg bg-ink px-8 py-12 text-center">
