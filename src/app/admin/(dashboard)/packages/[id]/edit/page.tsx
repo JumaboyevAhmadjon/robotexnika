@@ -44,6 +44,8 @@ export default async function EditPackagePage({
     durationLabel: pkg.durationLabel,
     price: pkg.price.toString(),
     isPublished: pkg.isPublished,
+    imageUrl: pkg.imageUrl ?? "",
+    imageFile: null,
     lessons: pkg.lessons.map((lesson) => ({
       key: crypto.randomUUID(),
       id: lesson.id,

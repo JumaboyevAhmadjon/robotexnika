@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { verifySession } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
 import { ensureUniqueSlug } from "@/lib/slug";
-import { saveEquipmentImage } from "@/lib/uploads";
+import { saveEquipmentImage, savePackageImage, deleteUploadedPackageImage } from "@/lib/uploads";
 
 const equipmentSchema = z.discriminatedUnion("mode", [
   z.object({
@@ -40,6 +40,7 @@ const packageSchema = z.object({
   durationLabel: z.string().min(1, "Davomiylik kiritilishi shart"),
   price: z.string().min(1, "Narx kiritilishi shart"),
   isPublished: z.boolean(),
+  imageUrl: z.string().optional().default(""),
   lessons: z.array(lessonSchema),
 });
 
@@ -63,15 +64,17 @@ export async function savePackage(formData: FormData): Promise<SavePackageState>
   const data = parsed.data;
 
   let slug: string;
+  let previousImageUrl: string | null = null;
   if (data.id) {
     const existing = await prisma.package.findUnique({
       where: { id: data.id },
-      select: { slug: true },
+      select: { slug: true, imageUrl: true },
     });
     if (!existing) {
       return { error: "To'plam topilmadi" };
     }
     slug = existing.slug;
+    previousImageUrl = existing.imageUrl;
   } else {
     slug = await ensureUniqueSlug(data.title);
   }
@@ -91,6 +94,18 @@ export async function savePackage(formData: FormData): Promise<SavePackageState>
     }
   }
 
+  const packageImageFile = formData.get("packageImage");
+  let finalImageUrl = data.imageUrl || null;
+  if (packageImageFile instanceof File && packageImageFile.size > 0) {
+    finalImageUrl = await savePackageImage(packageImageFile);
+    if (previousImageUrl && previousImageUrl !== finalImageUrl) {
+      await deleteUploadedPackageImage(previousImageUrl);
+    }
+  } else if (previousImageUrl && previousImageUrl !== finalImageUrl) {
+    // Admin rasmni olib tashlagan (yashirin input bo'sh qoldi)
+    await deleteUploadedPackageImage(previousImageUrl);
+  }
+
   const packageId = await prisma.$transaction(async (tx) => {
     const packageData = {
       title: data.title,
@@ -99,6 +114,7 @@ export async function savePackage(formData: FormData): Promise<SavePackageState>
       durationLabel: data.durationLabel,
       price: data.price,
       isPublished: data.isPublished,
+      imageUrl: finalImageUrl,
     };
 
     const pkg = data.id
@@ -149,4 +165,24 @@ export async function savePackage(formData: FormData): Promise<SavePackageState>
 
   revalidatePath("/admin/packages");
   redirect(`/admin/packages/${packageId}/edit`);
+}
+
+export type DeletePackageState = {
+  error?: string;
+};
+
+export async function deletePackage(packageId: string): Promise<DeletePackageState> {
+  await verifySession();
+
+  const orderCount = await prisma.order.count({ where: { packageId } });
+  if (orderCount > 0) {
+    return {
+      error:
+        "Bu to'plamda buyurtmalar mavjud, shuning uchun uni o'chirib bo'lmaydi. Buning o'rniga uni yashirib qo'yishingiz mumkin.",
+    };
+  }
+
+  await prisma.package.delete({ where: { id: packageId } });
+  revalidatePath("/admin/packages");
+  return {};
 }

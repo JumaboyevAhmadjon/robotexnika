@@ -100,7 +100,7 @@ export function RoboticsAnimation({ size = 48, className = "", variant = "compac
           style={{ transformOrigin: "120px 100px", animation: "glow-pulse 4s ease-in-out infinite" }}
         />
 
-        <g stroke="var(--color-ink)" strokeOpacity={0.25} strokeWidth={2} strokeDasharray="6 6" fill="none">
+        <g stroke="var(--foreground)" strokeOpacity={0.25} strokeWidth={2} strokeDasharray="6 6" fill="none">
           <path d="M86,100 H14" style={{ animation: "dash-flow 1.5s linear infinite" }} />
           <path d="M120,134 V190" style={{ animation: "dash-flow 1.5s linear infinite" }} />
           <path d="M150,76 L214,40" style={{ animation: "dash-flow 1.5s linear infinite" }} />

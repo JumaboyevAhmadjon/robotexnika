@@ -23,7 +23,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
       </button>
 
       {open && (
-        <div className="absolute inset-x-0 top-full z-40 flex flex-col gap-3 border-t border-white/10 bg-ink px-6 py-4">
+        <div className="absolute inset-x-0 top-full z-[60] flex flex-col gap-3 border-t border-white/10 bg-surface px-6 py-4 shadow-lg">
           {links.map((link) => (
             <Link
               key={link.href}

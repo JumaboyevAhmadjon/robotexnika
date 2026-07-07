@@ -1,6 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { requireTeacherSession } from "@/lib/teacher-dal";
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Mening buyurtmalarim",
+};
 
 const STATUS_LABELS: Record<string, string> = {
   PENDING: "Kutilmoqda",
@@ -10,7 +15,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  PENDING: "border border-ink/30 text-ink",
+  PENDING: "border border-white/20 text-gray-300",
   CONFIRMED: "bg-brand/10 text-brand",
   DELIVERED: "bg-brand text-white",
   CANCELED: "bg-accent/10 text-accent",
@@ -32,19 +37,19 @@ export default async function OrdersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-ink">Mening buyurtmalarim</h1>
+      <h1 className="text-xl font-semibold text-white">Mening buyurtmalarim</h1>
 
       {orders.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-400">
           Hali buyurtma bermagansiz.{" "}
           <Link href="/packages" className="font-medium text-brand hover:underline">
             To&apos;plamlarni ko&apos;rish
           </Link>
         </p>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div className="overflow-hidden rounded-lg border border-white/10 bg-surface">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-500">
+            <thead className="bg-white/5 text-gray-400">
               <tr>
                 <th className="px-4 py-3 font-medium">To&apos;plam</th>
                 <th className="px-4 py-3 font-medium">O&apos;quvchilar</th>
@@ -54,19 +59,19 @@ export default async function OrdersPage() {
                 <th className="px-4 py-3 font-medium">Sana</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-white/10">
               {orders.map((order) => (
                 <tr key={order.id}>
-                  <td className="px-4 py-3 font-medium text-ink">
+                  <td className="px-4 py-3 font-medium text-white">
                     <Link href={`/packages/${order.package.slug}`} className="hover:underline">
                       {order.package.title}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-gray-600">{order.studentsCount}</td>
-                  <td className="px-4 py-3 text-gray-600">
+                  <td className="px-4 py-3 text-gray-400">{order.studentsCount}</td>
+                  <td className="px-4 py-3 text-gray-400">
                     {PAYMENT_LABELS[order.paymentMethod]}
                   </td>
-                  <td className="px-4 py-3 text-gray-600">
+                  <td className="px-4 py-3 text-gray-400">
                     {order.totalPrice.toString()} so&apos;m
                   </td>
                   <td className="px-4 py-3">
@@ -76,7 +81,7 @@ export default async function OrdersPage() {
                       {STATUS_LABELS[order.status]}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-gray-500">
+                  <td className="px-4 py-3 text-gray-400">
                     {order.createdAt.toLocaleDateString("uz-UZ")}
                   </td>
                 </tr>

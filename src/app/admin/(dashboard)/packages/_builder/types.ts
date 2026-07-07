@@ -32,6 +32,8 @@ export type BuilderState = {
   durationLabel: string;
   price: string;
   isPublished: boolean;
+  imageUrl: string;
+  imageFile: File | null;
   lessons: LessonRow[];
 };
 
@@ -64,6 +66,8 @@ export function createEmptyBuilderState(): BuilderState {
     durationLabel: "",
     price: "",
     isPublished: false,
+    imageUrl: "",
+    imageFile: null,
     lessons: [],
   };
 }

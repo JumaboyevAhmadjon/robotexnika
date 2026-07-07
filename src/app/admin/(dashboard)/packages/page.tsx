@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { verifySession } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
+import { DeletePackageButton } from "./delete-package-button";
+
+export const metadata: Metadata = {
+  title: "Admin — To'plamlar",
+};
 
 const AGE_GROUP_LABELS: Record<string, string> = {
   PRESCHOOL: "Bog'cha",
@@ -67,12 +73,15 @@ export default async function PackagesPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <Link
-                      href={`/admin/packages/${pkg.id}/edit`}
-                      className="text-sm font-medium text-gray-700 hover:text-gray-900"
-                    >
-                      Tahrirlash
-                    </Link>
+                    <div className="flex items-center justify-end gap-4">
+                      <Link
+                        href={`/admin/packages/${pkg.id}/edit`}
+                        className="text-sm font-medium text-gray-700 hover:text-gray-900"
+                      >
+                        Tahrirlash
+                      </Link>
+                      <DeletePackageButton packageId={pkg.id} />
+                    </div>
                   </td>
                 </tr>
               ))}

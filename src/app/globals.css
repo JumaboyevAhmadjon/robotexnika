@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #06060f;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
@@ -11,11 +11,17 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Robotexnika brend palitrasi: oq/qora/qizil/yashil */
+  /* Robotexnika brend palitrasi: qorong'i fazoviy tema + yashil/qizil aksentlar */
   --color-brand: #16a34a;
   --color-brand-dark: #15803d;
   --color-accent: #dc2626;
   --color-ink: #0a0a0a;
+
+  /* Fazoviy/o'yin uslubi uchun qo'shimcha ranglar */
+  --color-surface: #12121f;
+  --color-surface-soft: #191929;
+  --color-space-purple: #7c3aed;
+  --color-space-blue: #4f46e5;
 }
 
 @keyframes gear-spin {
@@ -83,17 +89,83 @@
 @keyframes drone-hover {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-6px) rotate(-3deg);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes drone-shadow-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.14;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes wave-arm-left {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(-42deg);
+  }
+}
+
+@keyframes wave-arm-right {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(42deg);
+  }
+}
+
+@keyframes hero-robot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes robot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes nebula-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.15);
   }
 }
 

@@ -4,13 +4,9 @@ import { logout } from "./actions";
 import { RoboticsAnimation } from "./_components/robotics-animation";
 import { MobileNav } from "./_components/mobile-nav";
 import { AuroraBackground } from "./_components/aurora-background";
-
-const NAV_LINKS = [
-  { href: "/packages", label: "To'plamlar" },
-  { href: "/packages?ageGroup=PRESCHOOL", label: "Bog'cha" },
-  { href: "/packages?ageGroup=SCHOOL", label: "Maktab" },
-  { href: "/#qanday-ishlaydi", label: "Qanday ishlaydi" },
-];
+import { HeaderRobot } from "./_components/header-robot";
+import { SideNav } from "./_components/side-nav";
+import { BottomNav } from "./_components/bottom-nav";
 
 export default async function SiteLayout({
   children,
@@ -18,55 +14,33 @@ export default async function SiteLayout({
   children: React.ReactNode;
 }) {
   const session = await getOptionalTeacherSession();
+  const hasSession = Boolean(session);
   const telegramContact = process.env.NEXT_PUBLIC_ADMIN_TELEGRAM ?? "https://t.me/robotexnika_admin";
 
   return (
     <div className="flex min-h-screen flex-col">
       <AuroraBackground />
-      <header className="sticky top-0 z-50 bg-ink shadow-md">
-        <div className="relative mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-white">
-              <RoboticsAnimation size={36} variant="compact" />
-              Robotexnika
-            </Link>
-            <nav className="hidden items-center gap-6 sm:flex">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-gray-300 hover:text-brand"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
+      <SideNav hasSession={hasSession} />
+      <header className="sticky top-0 z-50 overflow-hidden bg-ink shadow-md">
+        <HeaderRobot className="pointer-events-none absolute right-10 top-1/2 hidden h-20 w-20 -translate-y-1/2 text-white opacity-40 sm:block" />
+        <div className="relative z-10 mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center gap-2 text-sm font-semibold text-white">
+            <RoboticsAnimation size={36} variant="compact" />
+            Robotexnika
+          </Link>
 
           <div className="flex items-center gap-4">
             {session ? (
               <>
-                <Link
-                  href="/orders"
-                  className="hidden text-sm text-gray-300 hover:text-brand sm:inline"
-                >
-                  Mening buyurtmalarim
-                </Link>
                 <form action={logout}>
-                  <button
-                    type="submit"
-                    className="hidden text-sm text-gray-300 hover:text-brand sm:inline"
-                  >
+                  <button type="submit" className="text-sm text-gray-300 hover:text-brand">
                     Chiqish
                   </button>
                 </form>
               </>
             ) : (
               <>
-                <Link
-                  href="/login"
-                  className="hidden text-sm text-gray-300 hover:text-brand sm:inline"
-                >
+                <Link href="/login" className="text-sm text-gray-300 hover:text-brand">
                   Kirish
                 </Link>
                 <Link
@@ -80,10 +54,7 @@ export default async function SiteLayout({
 
             <MobileNav
               links={[
-                ...NAV_LINKS,
-                session
-                  ? { href: "/orders", label: "Mening buyurtmalarim" }
-                  : { href: "/login", label: "Kirish" },
+                { href: "/#qanday-ishlaydi", label: "Qanday ishlaydi" },
                 ...(session ? [] : [{ href: "/register", label: "Ro'yxatdan o'tish" }]),
               ]}
             />
@@ -91,9 +62,13 @@ export default async function SiteLayout({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">{children}</main>
+      <main className="flex-1 pb-24 sm:pb-8 sm:pl-20">
+        <div className="mx-auto w-full max-w-5xl px-6 py-8">{children}</div>
+      </main>
 
-      <footer className="bg-ink">
+      <BottomNav hasSession={hasSession} />
+
+      <footer className="bg-ink sm:pl-20">
         <div className="mx-auto max-w-5xl px-6 py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <div className="col-span-2 sm:col-span-1">

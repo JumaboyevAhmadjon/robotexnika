@@ -71,11 +71,11 @@ export function OrderCalculator({
   }
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-5">
-      <h2 className="text-lg font-semibold text-ink">Buyurtma hisoblagichi</h2>
+    <div className="rounded-lg border border-white/10 bg-surface p-5">
+      <h2 className="text-lg font-semibold text-white">Buyurtma hisoblagichi</h2>
 
       <div className="mt-4 flex items-center gap-3">
-        <label htmlFor="studentsCount" className="text-sm text-gray-700">
+        <label htmlFor="studentsCount" className="text-sm text-gray-300">
           O&apos;quvchilar soni
         </label>
         <input
@@ -84,12 +84,12 @@ export function OrderCalculator({
           min={1}
           value={studentsCount}
           onChange={(e) => setStudentsCount(Math.max(1, Number(e.target.value) || 1))}
-          className="w-20 rounded-md border border-gray-300 px-2 py-1 text-sm"
+          className="w-20 rounded-md border border-white/20 bg-white/5 px-2 py-1 text-sm text-white"
         />
       </div>
 
       {breakdown.items.length > 0 && (
-        <ul className="mt-4 flex flex-col gap-1 text-sm text-gray-600">
+        <ul className="mt-4 flex flex-col gap-1 text-sm text-gray-400">
           {breakdown.items.map((item) => (
             <li key={item.equipmentId} className="flex justify-between">
               <span>
@@ -101,14 +101,14 @@ export function OrderCalculator({
         </ul>
       )}
 
-      <div className="mt-4 flex justify-between border-t border-gray-200 pt-4 text-base font-semibold text-ink">
+      <div className="mt-4 flex justify-between border-t border-white/10 pt-4 text-base font-semibold text-white">
         <span>Jami narx</span>
         <span className="text-brand">{formatSum(breakdown.totalPrice)} so&apos;m</span>
       </div>
 
       {isLoggedIn ? (
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
-          <div className="flex gap-4 text-sm text-gray-700">
+          <div className="flex gap-4 text-sm text-gray-300">
             <label className="flex items-center gap-1.5">
               <input
                 type="radio"
@@ -144,7 +144,7 @@ export function OrderCalculator({
           </button>
         </form>
       ) : (
-        <div className="mt-4 flex items-center gap-3 rounded-md bg-gray-50 p-3 text-sm text-gray-700">
+        <div className="mt-4 flex items-center gap-3 rounded-md bg-white/5 p-3 text-sm text-gray-300">
           <span>Buyurtma berish uchun avval tizimga kiring:</span>
           <Link
             href={`/login?redirect=${encodeURIComponent(redirectPath)}`}

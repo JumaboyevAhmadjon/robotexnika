@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import type { BuilderState, EquipmentCatalogItem } from "./types";
 import { createEmptyLesson } from "./types";
 import { LessonFields } from "./lesson-fields";
@@ -17,6 +17,11 @@ export function PackageBuilder({ mode, initial, catalog }: Props) {
   const [state, setState] = useState<BuilderState>(initial);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  const imagePreviewUrl = useMemo(() => {
+    if (state.imageFile) return URL.createObjectURL(state.imageFile);
+    return state.imageUrl || null;
+  }, [state.imageFile, state.imageUrl]);
 
   function addLesson() {
     setState({ ...state, lessons: [...state.lessons, createEmptyLesson()] });
@@ -35,6 +40,7 @@ export function PackageBuilder({ mode, initial, catalog }: Props) {
       durationLabel: state.durationLabel,
       price: state.price,
       isPublished: state.isPublished,
+      imageUrl: state.imageUrl,
       lessons: state.lessons.map((lesson, index) => ({
         id: lesson.id,
         order: index + 1,
@@ -56,6 +62,10 @@ export function PackageBuilder({ mode, initial, catalog }: Props) {
     };
 
     formData.set("payload", JSON.stringify(payload));
+
+    if (state.imageFile) {
+      formData.set("packageImage", state.imageFile);
+    }
 
     for (const lesson of state.lessons) {
       for (const row of lesson.equipment) {
@@ -91,6 +101,35 @@ export function PackageBuilder({ mode, initial, catalog }: Props) {
           rows={3}
           className="rounded-md border border-gray-300 px-3 py-2 text-sm"
         />
+
+        <div className="flex flex-col gap-2">
+          <label className="text-xs font-medium text-gray-700">
+            To&apos;plam rasmi (masalan, tayyor mahsulot surati)
+          </label>
+          {imagePreviewUrl && (
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imagePreviewUrl}
+                alt="To'plam rasmi"
+                className="h-24 w-24 rounded-md border border-gray-300 object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setState({ ...state, imageUrl: "", imageFile: null })}
+                className="text-xs font-medium text-red-600 hover:text-red-800"
+              >
+                Rasmni olib tashlash
+              </button>
+            </div>
+          )}
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={(e) => setState({ ...state, imageFile: e.target.files?.[0] ?? null })}
+            className="rounded-md border border-gray-300 px-3 py-1.5 text-sm file:mr-2 file:rounded file:border-0 file:bg-gray-200 file:px-2 file:py-1 file:text-xs"
+          />
+        </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <select
